@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨明坤 | 个人简历</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #4A148C;
+            --primary: #7B1FA2;
+            --primary-light: #AB47BC;
+            --accent: #BA68C8;
+            --light: #F3E5F5;
+            --white: rgba(255, 255, 255, 0.95);
+            --dark-text: #4A148C;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 8px 32px rgba(74, 20, 140, 0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary), var(--primary-dark));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            line-height: 1.6;
+            color: var(--white);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(74, 20, 140, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: 20px;
+        }
+
+        .nav-link:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 首页部分 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 0;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        .hero .description {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--accent);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* 通用章节样式 */
+        section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--light);
+            opacity: 0.8;
+        }
+
+        /* 卡片网格 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            color: var(--dark-text);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-content {
+            color: var(--dark-text);
+        }
+
+        .card-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(74, 20, 140, 0.1);
+        }
+
+        .card-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .item-subtitle {
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .item-desc {
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .achievement-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .achievement-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .achievement-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* 技术栈部分 */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .skill-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .skill-progress {
+            margin-top: 15px;
+            height: 6px;
+            background: rgba(74, 20, 140, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .skill-level {
+            font-size: 0.8rem;
+            color: var(--primary);
+            margin-top: 5px;
+        }
+
+        /* 自我介绍部分 */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            font-weight: bold;
+            color: white;
+            margin: 0 auto;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 300px;
+            color: var(--white);
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: rgba(74, 20, 140, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--light);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 3.5rem; }
+            .hero .subtitle { font-size: 1.5rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { padding-top: 120px; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero .subtitle { font-size: 1.2rem; }
+            .section { padding: 60px 20px; }
+            .about-content { flex-direction: column; gap: 40px; }
+            .profile-pic { width: 200px; height: 200px; font-size: 4rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .subtitle { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+            .card { padding: 25px; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">YANG MK</div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">首页</a>
+                <a href="#skills" class="nav-link">技术栈</a>
+                <a href="#education" class="nav-link">教育背景</a>
+                <a href="#experience" class="nav-link">实习经历</a>
+                <a href="#campus" class="nav-link">校园经历</a>
+                <a href="#about" class="nav-link">自我介绍</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>杨明坤</h1>
+            <div class="subtitle">AI全栈开发者 | 产品经理 | 技术工程师</div>
+            <p class="description">
+                热衷于技术创新的学生，专注于AI领域，具备丰富的编程经验。致力于通过技术创造价值，推动人工智能产品的创新与发展。
+            </p>
+            <a href="#about" class="cta-button">了解更多</a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- 技术栈 -->
+    <section id="skills">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">技术栈</h2>
+                <p class="section-subtitle">Programming Languages & Technologies</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div class="skill-name">Python</div>
+                    <div class="skill-progress">
+                        <div class="skill-bar" style="width: 90%;"></div>
+                    </div>
+                    <div class="skill-level">高级</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="skill-name">OpenClaw</div>
+                    <div class="skill-progress">
+                        <div class="skill-bar" style="width: 95%;"></div>
+                    </div>
+                    <div class="skill-level">专家级</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <div class="skill-name">Dify</div>
+                    <div class="skill-progress">
+                        <div class="skill-bar" style="width: 80%;"></div>
+                    </div>
+                    <div class="skill-level">高级</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fab fa-docker"></i>
+                    </div>
+                    <div class="skill-name">Docker</div>
+                    <div class="skill-progress">
+                        <div class="skill-bar" style="width: 75%;"></div>
+                    </div>
+                    <div class="skill-level">中级</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="skill-name">AI Prompt工程</div>
+                    <div class="skill-progress">
+                        <div class="skill-bar" style="width: 90%;"></div>
+                    </div>
+                    <div class="skill-level">专家级</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="skill-name">AI图像生成</div>
+                    <div class="skill-progress">
+                        <div class="skill-bar" style="width: 85%;"></div>
+                    </div>
+                    <div class="skill-level">精通</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 教育背景 -->
+    <section id="education">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">教育背景</h2>
+                <p class="section-subtitle">Educational Background</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3><i class="fas fa-graduation-cap"></i> 北京物资学院</h3>
+                    <div class="card-content">
+                        <div class="card-item">
+                            <div class="item-title">数据科学与大数据应用</div>
+                            <div class="item-subtitle">2022.09 - 2026.06 | GPA：3.1</div>
+                            <div class="item-desc">
+                                <strong>相关课程：</strong>Python、Java、数据结构、SQL数据库、操作系统、高等数学、概率论与数理统计、机器学习、算法分析与设计
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实习经历 -->
+    <section id="experience">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">实习经历</h2>
+                <p class="section-subtitle">Professional Experience</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3><i class="fas fa-briefcase"></i> 鲸选优创科技</h3>
+                    <div class="card-content">
+                        <div class="card-item">
+                            <div class="item-title">AI产品经理实习生</div>
+                            <div class="item-subtitle">2026.01 - 至今</div>
+                            <div class="item-desc">
+                                <strong>主要职责与成就：</strong><br>
+                                <ol class="achievement-list">
+                                    <li>在openclaw开源第一时间，在电脑上部署openclaw，连接到slack上，并总结教程</li>
+                                    <li>openclaw，用开源的飞书插件配置飞书频道，并总结教程</li>
+                                    <li>在钉钉上部署openclaw，并连接AI表格，实现了在钉钉上，用openclaw对近24小时AI新闻抓取，并以合适的字段分类，上传到AI表格</li>
+                                    <li>配置claude code ，改锁区，配置其他api</li>
+                                    <li>给openclaw和claudecode切换api，配置百炼coding api</li>
+                                    <li>claudecode，配置skills，深度体验skills，包括不限于，去ai味，宝玉系列skills，YouTube skills，notebooklm相关skills，头脑风暴skills等</li>
+                                    <li>claudecode，vibe coding制作网站：
+                                        <ul style="margin-top: 10px; padding-left: 20px;">
+                                            <li>3d贺卡网站，用three.js技术，制作3d可交互贺卡，并增加年味，在网站中添加灯笼等新年元素图形和3D粒子烟花</li>
+                                            <li>把恭喜发财bgm的传到github上，连接到网站，可在网站内部，对音乐进行音量操作和暂停的功能</li>
+                                        </ul>
+                                    </li>
+                                    <li>影像方面：nano banana2，出测评教程，给出专业考察能力，比如传统钟表15:38，考察指针的正确度，以及对提示词是否严格遵循。满杯红酒等案例</li>
+                                    <li>模型能力测试：用天气卡片，烟花特效，实时金价k线图等案例，测试模型代码能力</li>
+                                    <li>千问案例，为任务助理和image2.0，做宣传案例</li>
+                                    <li>openclaw打造agent团队：
+                                        <ul style="margin-top: 10px; padding-left: 20px;">
+                                            <li>团队架构，单实例+子代理</li>
+                                            <li>打造以大总管(辅助决策)为主agent</li>
+                                            <li>钦天监监正(信息搜寻)+工部侍郎(代码)+翰林院修撰(写作)结合的Ai团队</li>
+                                            <li>为每个agent，建立专属workplace，并连接飞书企业自建应用</li>
+                                            <li>为每个agent，设置记忆文件（memory.md，soul.md）</li>
+                                        </ul>
+                                    </li>
+                                    <li>docker中部署searXNG，作为openclaw的搜索引擎。实现openclaw的联网功能</li>
+                                    <li>在GitHub上发布skills（AI热点新闻，简历分析），简历分析skills，上架到coze商店中</li>
+                                    <li>关注新技术发展，ai模型发布，技术更迭</li>
+                                    <li>配合编写open claw白皮书，负责编写以下部分：
+                                        <ul style="margin-top: 10px; padding-left: 20px;">
+                                            <li>三层核心技术架构（gateway-agent-skills)</li>
+                                            <li>四步工作流程（消息接受-意图理解-工具调用-结果返回）</li>
+                                            <li>配置openclaw教程</li>
+                                            <li>常见报错和解决方案（API错误/上下文长度和Token限制）</li>
+                                            <li>常用命令整理</li>
+                                            <li>渠道接入，频道配置（钉钉飞书slack）</li>
+                                            <li>模型配置，整理各LLM优势和性价比</li>
+                                            <li>skills架构详解，使用教程和典型场景skills组合实战案例</li>
+                                            <li>进阶（多agent协作，记忆系统进阶玩法，RAG增强检索和openclaw的关系）</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 校园经历 -->
+    <section id="campus">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">校园经历</h2>
+                <p class="section-subtitle">Campus Activities</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3><i class="fas fa-tv"></i> 校园电视台运营部</h3>
+                    <div class="card-content">
+                        <div class="card-item">
+                            <div class="item-title">北京物资学院</div>
+                            <div class="item-subtitle">2021.09 - 2022.06</div>
+                            <div class="item-desc">
+                                参与校庆典礼拍摄录制，通过数据分析挖掘热点话题，提升阅读量2000+，增长水平30%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-lightbulb"></i> 运营工作室</h3>
+                    <div class="card-content">
+                        <div class="card-item">
+                            <div class="item-title">项目负责人</div>
+                            <div class="item-subtitle">2023.09 - 2024.06</div>
+                            <div class="item-desc">
+                                负责运营策划，统筹选题创作，撰写大量文案稿件，负责团队每日3-4篇文章创作，通过数据分析提升阅读量
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 自我介绍 -->
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">自我介绍</h2>
+                <p class="section-subtitle">About Myself</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="profile-pic">Y</div>
+                </div>
+                <div class="about-text">
+                    <h3>杨明坤</h3>
+                    <p>
+                        我是一名数据科学与大数据应用专业的学生，具有丰富的编程经验。对AI技术和产品有深刻理解，能够准确把握市场需求和用户体验。
+                    </p>
+                    <p>
+                        作为一名热衷于技术创新的学生，我对AI领域充满热情，特别是在全栈开发、产品设计和工程技术方面有着深入的实践经验。通过实习和校园项目，我积累了丰富的技术经验和团队协作能力，能够在快节奏的工作环境中快速适应并做出贡献。
+                    </p>
+                    <p>
+                        我相信技术的力量能够改变世界，希望通过自己的努力在AI领域做出有价值的贡献，为社会创造更多的价值。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-text">© 2026 杨明坤 | 专业简历展示</div>
+            <div class="social-links">
+                <a href="#" class="social-link">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-link">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 导航栏高亮
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
